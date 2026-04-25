@@ -17,4 +17,12 @@ class Settings(BaseSettings):
     NUMBER_OF_WORKERS: int = 1
     RELOAD: bool = True
 
+    OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-4o-mini"
+
+    MAX_UPLOAD_MB: int = 50
+    MAX_PAGES: int = 100
+    CHUNK_CHAR_SIZE: int = 8000
+    MIN_IMAGE_BYTES: int = 8000
+
     db: DBSettings = DBSettings()

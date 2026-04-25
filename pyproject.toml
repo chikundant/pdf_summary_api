@@ -10,9 +10,13 @@ dependencies = [
     "pydantic-settings>=2.13.1",
     "pydantic>=2.12.5",
     "sqlalchemy>=2.0.48",
+    "langchain>=0.3.0",
     "langchain-openai>=1.1.12",
     "langgraph>=1.1.4",
     "asyncpg>=0.31.0",
+    "pymupdf4llm>=0.0.17",
+    "gradio>=5.0.0",
+    "python-multipart>=0.0.20",
 ]
 
 [dependency-groups]
