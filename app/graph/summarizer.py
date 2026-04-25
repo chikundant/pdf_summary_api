@@ -1,8 +1,10 @@
+from typing import Literal
+
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import ChatPromptTemplate
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
-from langgraph.types import Send
+from langgraph.types import Command, Send
 
 from app.core.llm import get_chat_model
 from app.graph.state import OverallState, SummaryState
@@ -42,16 +44,20 @@ class SummarizerGraph:
 
     def _build(self) -> CompiledStateGraph:
         builder = StateGraph(OverallState)
+        builder.add_node("map_summaries", self._map_summaries)
         builder.add_node("generate_summary", self._generate_summary)
         builder.add_node("generate_final_summary", self._generate_final_summary)
-        builder.add_conditional_edges(START, self._map_summaries, ["generate_summary"])
+
+        builder.add_edge(START, "map_summaries")
         builder.add_edge("generate_summary", "generate_final_summary")
         builder.add_edge("generate_final_summary", END)
         return builder.compile()
 
     @staticmethod
-    def _map_summaries(state: OverallState) -> list[Send]:
-        return [Send("generate_summary", {"content": c}) for c in state["contents"]]
+    def _map_summaries(state: OverallState) -> Command[Literal["generate_summary"]]:
+        return Command(
+            goto=[Send("generate_summary", {"content": c}) for c in state["contents"]]
+        )
 
     async def _generate_summary(self, state: SummaryState) -> dict:
         return {"summaries": [await self._invoke(MAP_PROMPT, content=state["content"])]}
@@ -71,3 +77,7 @@ class SummarizerGraph:
 
 def get_summarizer_graph() -> SummarizerGraph:
     return SummarizerGraph()
+
+
+
+graph = get_summarizer_graph()._graph
