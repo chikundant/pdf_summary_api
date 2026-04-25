@@ -14,6 +14,7 @@ dependencies = [
     "langchain-openai>=1.1.12",
     "langgraph>=1.1.4",
     "asyncpg>=0.31.0",
+    "pymupdf>=1.27.0",
     "pymupdf4llm>=0.0.17",
     "gradio>=5.0.0",
     "python-multipart>=0.0.20",
