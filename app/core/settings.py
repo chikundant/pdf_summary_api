@@ -4,6 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class DBSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="DB_")
     ASYNC_DSN: str = "AsyncDSN"
+    SYNC_DSN: str = "postgresql+psycopg2://postgres:password@localhost:5434/postgres"
     ECHO: bool = False
     POOL_SIZE: int = 5
     POOL_OVERFLOW: int = 10
@@ -26,3 +27,6 @@ class Settings(BaseSettings):
     MIN_IMAGE_BYTES: int = 8000
 
     db: DBSettings = DBSettings()
+
+
+settings: Settings = Settings()

@@ -50,15 +50,14 @@ async def provide_async_db_pool(  # type: ignore
             if attempt < max_retries:
                 await asyncio.sleep(retry_interval)
             else:
-                raise AsyncDBPoolProvisionError(
-                    f"failed to connect to db at {settings.PATH}"
-                ) from exc
+                raise AsyncDBPoolProvisionError("failed to connect to db") from exc
 
 
 def init_db_pool(app: FastAPI, settings: DBSettings) -> CoroutineType:
     async def _init() -> None:
         pool = await provide_async_db_pool(settings)
         app.state.db_pool = pool
+
     return _init
 
 

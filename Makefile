@@ -11,7 +11,21 @@ stop:
 logs-app:
 	docker logs -f $(APP_NAME)-app
 
-verify:
+lint:
 	uv run ruff format
 	uv run ruff check --fix
 	uv run pytest .
+
+migrations-up:
+	uv run alembic upgrade head
+
+migrations-new:
+	@if [ -z "$(m)" ]; then \
+		read -p "Migration message: " msg; \
+	else \
+		msg="$(m)"; \
+	fi; \
+	uv run alembic revision --autogenerate -m "$$msg"
+
+migrations-down:
+	uv run alembic downgrade -1

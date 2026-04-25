@@ -17,6 +17,8 @@ dependencies = [
     "pymupdf4llm>=0.0.17",
     "gradio>=5.0.0",
     "python-multipart>=0.0.20",
+    "alembic>=1.18.4",
+    "psycopg2-binary>=2.9.12",
 ]
 
 [dependency-groups]
