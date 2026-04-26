@@ -79,5 +79,4 @@ def get_summarizer_graph() -> SummarizerGraph:
     return SummarizerGraph()
 
 
-
-graph = get_summarizer_graph()._graph
+# graph = get_summarizer_graph()._graph

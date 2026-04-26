@@ -18,7 +18,7 @@ class ImageDescriber:
     """Describes embedded PDF figures via a vision-capable chat model.
 
     Fan-out across images uses `asyncio.gather` rather than a LangGraph
-    subgraph — see PLAN.md Step 5a for the rationale.
+    subgraph
     """
 
     def __init__(

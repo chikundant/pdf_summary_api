@@ -18,6 +18,9 @@ class ParsedPDF:
     image_paths: list[str] = field(default_factory=list)
 
 
+IMAGE_REF_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+
+
 class PDFParser:
     """Parses a PDF into per-page Markdown plus paths of extracted images.
 
@@ -25,8 +28,6 @@ class PDFParser:
     on image-only pages; we use `pymupdf` directly only to peek at page count
     before paying the parse cost.
     """
-
-    _IMAGE_REF_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 
     def __init__(
         self,
@@ -74,7 +75,7 @@ class PDFParser:
         seen: set[str] = set()
         image_paths: list[str] = []
         for text in pages_md:
-            for path in self._IMAGE_REF_RE.findall(text):
+            for path in IMAGE_REF_RE.findall(text):
                 if path in seen:
                     continue
                 seen.add(path)
