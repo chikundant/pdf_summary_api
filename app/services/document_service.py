@@ -15,6 +15,7 @@ from app.services.pdf_parser import IMAGE_REF_RE, PDFParser, get_pdf_parser
 
 DECORATIVE_MARKER = "decorative image"
 
+
 class DocumentService:
     def __init__(
         self,
@@ -22,14 +23,13 @@ class DocumentService:
         image_describer: ImageDescriber | None = get_image_describer(),
         summarizer_graph: SummarizerGraph | None = get_summarizer_graph(),
         tmp_root: Path | str = "tmp",
-        chunk_char_size: int = settings.CHUNK_CHAR_SIZE,
     ) -> None:
         self.parser = parser
         self.image_describer = image_describer
         self.summarizer_graph = summarizer_graph
         self.tmp_root = Path(tmp_root)
         self.splitter = RecursiveCharacterTextSplitter(
-            chunk_size=chunk_char_size,
+            chunk_size=settings.CHUNK_CHAR_SIZE,
             chunk_overlap=settings.CHUNK_OVERLAP,
         )
 

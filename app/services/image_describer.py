@@ -50,6 +50,7 @@ class ImageDescriber:
 
     @staticmethod
     def _encode_image(path: str) -> str:
+        # Inline the local PNG as a base64 data URI — the vision API needs a URL or data URI, and these files live in tmp/.
         b64 = base64.b64encode(Path(path).read_bytes()).decode("ascii")
         return f"data:image/png;base64,{b64}"
 

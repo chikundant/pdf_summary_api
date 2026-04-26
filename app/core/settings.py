@@ -23,8 +23,8 @@ class Settings(BaseSettings):
 
     MAX_UPLOAD_MB: int = 50
     MAX_PAGES: int = 100
-    CHUNK_CHAR_SIZE: int = 8000
-    CHUNK_OVERLAP: int = 200
+    CHUNK_CHAR_SIZE: int = 1000
+    CHUNK_OVERLAP: int = 50
     MIN_IMAGE_BYTES: int = 8000
 
     INTERNAL_API_URL: str = "http://127.0.0.1:8000/api"

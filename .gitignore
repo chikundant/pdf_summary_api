@@ -212,6 +212,7 @@ __marimo__/
 
 # Project scratch
 data/
+!tests/data/
 tmp/
 
 CLAUDE.md

@@ -71,12 +71,12 @@ class SummarizerGraph:
         return str(response.content).strip()
 
     async def summarize(self, contents: list[str]) -> str:
-        result = await self._graph.ainvoke({"contents": contents})
+        result = await self._graph.ainvoke(
+            {"contents": contents},
+            config={"max_concurrency": 10},
+        )
         return result["final_summary"]
 
 
 def get_summarizer_graph() -> SummarizerGraph:
     return SummarizerGraph()
-
-
-# graph = get_summarizer_graph()._graph

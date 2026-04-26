@@ -58,8 +58,10 @@ class PDFParser:
         finally:
             doc.close()
 
-        pages_md, image_paths = self._extract(pages)
-        return ParsedPDF(pages_md=pages_md, image_paths=image_paths)
+        pages_md = [p["text"] for p in pages]
+        return ParsedPDF(
+            pages_md=pages_md, image_paths=self._collect_image_paths(pages_md)
+        )
 
     def _validate_size(self, file_bytes: bytes) -> None:
         max_bytes = self.max_upload_mb * 1024 * 1024
@@ -70,18 +72,17 @@ class PDFParser:
         if page_count > self.max_pages:
             raise PDFValidationError(f"PDF exceeds max page count of {self.max_pages}")
 
-    def _extract(self, pages: list[dict]) -> tuple[list[str], list[str]]:
-        pages_md = [p["text"] for p in pages]
+    def _collect_image_paths(self, pages_md: list[str]) -> list[str]:
+        paths: list[str] = []
         seen: set[str] = set()
-        image_paths: list[str] = []
         for text in pages_md:
             for path in IMAGE_REF_RE.findall(text):
                 if path in seen:
                     continue
                 seen.add(path)
                 if Path(path).stat().st_size >= self.min_image_bytes:
-                    image_paths.append(path)
-        return pages_md, image_paths
+                    paths.append(path)
+        return paths
 
 
 def get_pdf_parser() -> PDFParser:
