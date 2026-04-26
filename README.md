@@ -24,12 +24,6 @@ A small FastAPI + Gradio service that summarises PDFs (up to 50 MB / 100 pages) 
 
    This builds and runs `app` (FastAPI on `:8000`) and `db` (Postgres 15 on host `:5434`).
 
-3. Run migrations
-   
-   ```bash
-   make migrations-up
-   ```
-
 4. Stop with `make stop`. Follow logs with `make logs-app`.
 
 ## Access
