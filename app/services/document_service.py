@@ -14,8 +14,6 @@ from app.services.image_describer import ImageDescriber, get_image_describer
 from app.services.pdf_parser import IMAGE_REF_RE, PDFParser, get_pdf_parser
 
 DECORATIVE_MARKER = "decorative image"
-CHUNK_OVERLAP = 200
-
 
 class DocumentService:
     def __init__(
@@ -32,7 +30,7 @@ class DocumentService:
         self.tmp_root = Path(tmp_root)
         self.splitter = RecursiveCharacterTextSplitter(
             chunk_size=chunk_char_size,
-            chunk_overlap=CHUNK_OVERLAP,
+            chunk_overlap=settings.CHUNK_OVERLAP,
         )
 
     async def process_pdf(
