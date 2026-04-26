@@ -20,9 +20,9 @@ CHUNK_OVERLAP = 200
 class DocumentService:
     def __init__(
         self,
-        parser: PDFParser,
-        image_describer: ImageDescriber,
-        summarizer_graph: SummarizerGraph,
+        parser: PDFParser | None = get_pdf_parser(),
+        image_describer: ImageDescriber | None = get_image_describer(),
+        summarizer_graph: SummarizerGraph | None = get_summarizer_graph(),
         tmp_root: Path | str = "tmp",
         chunk_char_size: int = settings.CHUNK_CHAR_SIZE,
     ) -> None:
@@ -61,8 +61,4 @@ class DocumentService:
 
 
 def get_document_service() -> DocumentService:
-    return DocumentService(
-        parser=get_pdf_parser(),
-        image_describer=get_image_describer(),
-        summarizer_graph=get_summarizer_graph(),
-    )
+    return DocumentService()

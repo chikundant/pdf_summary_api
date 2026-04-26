@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     CHUNK_CHAR_SIZE: int = 8000
     MIN_IMAGE_BYTES: int = 8000
 
+    INTERNAL_API_URL: str = "http://127.0.0.1:8000/api"
+    UPLOAD_TIMEOUT_S: float = 600.0
+
     db: DBSettings = DBSettings()
 
 

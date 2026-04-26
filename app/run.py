@@ -1,8 +1,8 @@
 import uvicorn
-from fastapi import FastAPI
-from app import lifespan, settings
 
-app = FastAPI(lifespan=lifespan)
+from app import create_app, settings
+
+app = create_app()
 
 if __name__ == "__main__":
     uvicorn.run(
