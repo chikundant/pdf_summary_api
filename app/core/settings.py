@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +14,8 @@ class DBSettings(BaseSettings):
 
 
 class Settings(BaseSettings):
+    ENVIRONMENT: Literal["local", "production"] = "local"
+
     SERVICE_NAME: str = "PDF Summary API"
     SERVICE_HOST: str = "0.0.0.0"
     SERVICE_PORT: int = 8000
