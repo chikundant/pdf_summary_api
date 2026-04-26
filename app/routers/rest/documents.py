@@ -16,6 +16,10 @@ async def upload(
     session: AsyncSession = Depends(get_session),
     service: DocumentService = Depends(get_document_service),
 ) -> DocumentResponse:
+    if file.content_type not in ("application/pdf", "application/x-pdf"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Not supported file format"
+        )
     try:
         document = await service.process_pdf(
             session, await file.read(), file.filename or "uploaded.pdf"
