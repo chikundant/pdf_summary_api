@@ -12,6 +12,11 @@ class DBSettings(BaseSettings):
     POOL_OVERFLOW: int = 10
     POOL_RECYCLE: int = 1800
 
+class PineconeSettings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="PINECONE_")
+    API_KEY: str = "API Key"
+    INDEX_NAME: str = "PDF-Summary"
+    DIMENTIONS: int = 1536
 
 class Settings(BaseSettings):
     ENVIRONMENT: Literal["local", "production"] = "local"
@@ -35,6 +40,6 @@ class Settings(BaseSettings):
     UPLOAD_TIMEOUT_S: float = 600.0
 
     db: DBSettings = DBSettings()
-
+    pinecone: PineconeSettings = PineconeSettings()
 
 settings: Settings = Settings()

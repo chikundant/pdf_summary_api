@@ -14,6 +14,8 @@ services:
       - db
     volumes:
       - .:/app
+    networks:
+      - pdf-summary-api
 
   db:
     image: postgres:15.4
@@ -26,6 +28,26 @@ services:
       - "5434:5432"
     volumes:
       - pdf-summary-api-db-data:/var/lib/postgresql/data
+    networks:
+      - pdf-summary-api
+
+  dense-index:
+    image: ghcr.io/pinecone-io/pinecone-index:latest
+    container_name: dense-index
+    environment:
+      PORT: 5081
+      INDEX_TYPE: serverless
+      VECTOR_TYPE: dense
+      DIMENSION: 2 
+      METRIC: cosine
+    ports:
+      - "5081:5081"
+    platform: linux/amd64
+    networks:
+      - pdf-summary-api
 
 volumes:
   pdf-summary-api-db-data:
+
+networks:
+  pdf-summary-api:
