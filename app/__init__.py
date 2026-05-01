@@ -13,9 +13,6 @@ from app.ui.gradio_app import CSS, THEME, build_blocks
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.db_pool = await provide_async_db_pool(settings.db)
-    if settings.ENVIRONMENT == "local":
-        async with app.state.db_pool.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
     yield
     await app.state.db_pool.dispose()
 
