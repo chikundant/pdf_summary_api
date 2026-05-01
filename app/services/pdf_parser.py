@@ -6,6 +6,7 @@ import pymupdf
 import pymupdf4llm
 
 from app.core.settings import settings
+import unicodedata
 
 
 class PDFValidationError(ValueError):
@@ -58,7 +59,7 @@ class PDFParser:
         finally:
             doc.close()
 
-        pages_md = [p["text"] for p in pages]
+        pages_md = [self.clean_page_text(p["text"]) for p in pages]
         return ParsedPDF(
             pages_md=pages_md, image_paths=self._collect_image_paths(pages_md)
         )
@@ -83,6 +84,15 @@ class PDFParser:
                 if Path(path).stat().st_size >= self.min_image_bytes:
                     paths.append(path)
         return paths
+
+    def clean_page_text(self, text: str) -> str:
+        text = unicodedata.normalize("NFKC", text)
+        text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)
+        text = re.sub(r"-\n(\w)", r"\1", text)
+        text = re.sub(r"(?m)^\s*Free eBooks at Planet eBook\.com\s*$", "", text)
+        text = re.sub(r"(?m)^\s*\d+\s*$", "", text)
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        return text.strip()
 
 
 def get_pdf_parser() -> PDFParser:

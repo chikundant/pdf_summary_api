@@ -1,3 +1,4 @@
+from functools import lru_cache
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -12,14 +13,18 @@ class DBSettings(BaseSettings):
     POOL_OVERFLOW: int = 10
     POOL_RECYCLE: int = 1800
 
+
 class PineconeSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="PINECONE_")
     API_KEY: str = "API Key"
-    INDEX_NAME: str = "PDF-Summary"
+    INDEX_NAME: str = "pdf-summary"
     DIMENTIONS: int = 1536
+    HOST: str = "http://localhost:5080"
+    NAMESPACE: str = "pdf_summary_api"
+
 
 class Settings(BaseSettings):
-    ENVIRONMENT: Literal["local", "production"] = "local"
+    ENVIRONMENT: Literal["local", "dev", "staging", "production"] = "dev"
 
     SERVICE_NAME: str = "PDF Summary API"
     SERVICE_HOST: str = "0.0.0.0"
@@ -42,4 +47,10 @@ class Settings(BaseSettings):
     db: DBSettings = DBSettings()
     pinecone: PineconeSettings = PineconeSettings()
 
-settings: Settings = Settings()
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings: Settings = get_settings()
