@@ -7,5 +7,5 @@ from app.routers.rest.chat import router as document_agent_chat
 def provide_api_v1_router() -> APIRouter:
     router = APIRouter()
     router.include_router(document_routers, tags=["documents"])
-    router.include_router(document_agent_chat, tags=["chat", "agent"])
+    router.include_router(document_agent_chat, tags=["chat"])
     return router
