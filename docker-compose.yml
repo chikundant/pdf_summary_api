@@ -14,6 +14,8 @@ services:
       - db
     volumes:
       - .:/app
+    networks:
+      - pdf-summary-api
 
   db:
     image: postgres:15.4
@@ -26,6 +28,22 @@ services:
       - "5434:5432"
     volumes:
       - pdf-summary-api-db-data:/var/lib/postgresql/data
+    networks:
+      - pdf-summary-api
+
+  pinecone:
+    image: ghcr.io/pinecone-io/pinecone-local:latest
+    environment: 
+      PORT: 5080
+      PINECONE_HOST: pinecone
+    ports: 
+      - "5080-5090:5080-5090"
+    platform: linux/amd64
+    networks:
+      - pdf-summary-api
 
 volumes:
   pdf-summary-api-db-data:
+
+networks:
+  pdf-summary-api:

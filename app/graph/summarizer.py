@@ -6,7 +6,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command, Send
 
-from app.core.llm import get_chat_model
+from app.core.llm import get_openai_chat_model
 from app.graph.state import OverallState, SummaryState
 
 MAP_PROMPT = ChatPromptTemplate.from_messages(
@@ -39,7 +39,7 @@ REDUCE_PROMPT = ChatPromptTemplate.from_messages(
 
 class SummarizerGraph:
     def __init__(self, llm: BaseChatModel | None = None) -> None:
-        self.llm = llm or get_chat_model()
+        self.llm = llm or get_openai_chat_model()
         self._graph: CompiledStateGraph = self._build()
 
     def _build(self) -> CompiledStateGraph:
