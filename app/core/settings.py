@@ -34,6 +34,7 @@ class Settings(BaseSettings):
 
     OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = "gpt-4o-mini"
+    ANTHROPIC_API_KEY: str = ""
 
     MAX_UPLOAD_MB: int = 50
     MAX_PAGES: int = 100

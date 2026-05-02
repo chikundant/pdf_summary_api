@@ -5,7 +5,6 @@ from fastapi import FastAPI
 
 from app.core.settings import settings
 from app.db.connections import provide_async_db_pool
-from app.models.document import Base
 from app.routers.rest import provide_api_v1_router
 from app.ui.gradio_app import CSS, THEME, build_blocks
 

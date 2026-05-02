@@ -5,7 +5,7 @@ from pathlib import Path
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage
 
-from app.core.llm import get_chat_model
+from app.core.llm import get_openai_chat_model
 
 VISION_PROMPT = (
     "Describe this figure in 2-3 sentences. Focus on what it shows "
@@ -26,7 +26,7 @@ class ImageDescriber:
         llm: BaseChatModel | None = None,
         prompt: str = VISION_PROMPT,
     ) -> None:
-        self.llm = llm or get_chat_model()
+        self.llm = llm or get_openai_chat_model()
         self.prompt = prompt
 
     async def describe(self, paths: list[str]) -> dict[str, str]:
